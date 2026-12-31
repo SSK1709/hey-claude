@@ -151,7 +151,7 @@ namespace HeyClaude
     {
         public static int Run(string which)
         {
-            var hear = Model.Load(); double ms = 0; int n = 0;
+            Model.Fetch(_ => { }).Wait(); var hear = Model.Load(); double ms = 0; int n = 0;
             var speech = new Speech
             {
                 Make = s =>

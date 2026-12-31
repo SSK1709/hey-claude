@@ -1,6 +1,6 @@
-# Hey Claude
+# Inside the Mac app
 
-Menu bar app: say "Hey Claude", speak a request, hear the result. Built with Swift; no third-party code.
+Swift, no third-party code. Paths here are inside [`mac/`](../mac).
 
 - `./build.sh install` rebuilds and copies the app to ~/Applications.
 - `./test.sh` plays synthetic speech through the app and real Claude (uses a little of your plan).

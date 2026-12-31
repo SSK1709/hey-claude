@@ -131,7 +131,7 @@ namespace HeyClaude
             a.Claude.Shutdown(); try { Directory.Delete(dir, true); } catch (IOException) { }
             var plain = log.Select(l => l.ToLowerInvariant()).ToList(); int at = 0; string missing = null;
             foreach (var w in f.want ?? new string[0]) { int i = plain.FindIndex(at, l => l.Contains(w.ToLowerInvariant())); if (i < 0) { missing = w; break; } at = i + 1; }
-            var extra = (f.not ?? new string[0]).FirstOrDefault(n => plain.Any(l => l.Contains(n.ToLowerInvariant())));
+            var extra = (f.not ?? new string[0]).Append("phase:failed").FirstOrDefault(n => plain.Any(l => l.Contains(n.ToLowerInvariant())));
             Console.WriteLine((missing == null && extra == null ? "PASS " : "FAIL ") + name + (missing != null ? "  missing: " + missing : "") + (extra != null ? "  unexpected: " + extra : ""));
             return missing == null && extra == null ? 0 : 1;
         }

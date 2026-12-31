@@ -50,12 +50,12 @@ jobs:
         run: ./out/app/HeyClaude.exe --check | Out-Host; if ($LASTEXITCODE) { exit 1 }
       - name: Conversations
         run: ./check.ps1 -Kind flow
-      - name: Conversations with real speech
-        run: ./check.ps1 -Kind voice-check
       - name: Pictures of the window
         run: ./out/app/HeyClaude.exe --shoot out/pictures | Out-Host; if ($LASTEXITCODE) { exit 1 }
       - uses: actions/upload-artifact@v7
         with: { name: windows-pictures, path: windows/out/pictures }
+      - name: Conversations with real speech
+        run: ./check.ps1 -Kind voice-check
       - name: Start the app
         run: |
           $p = Start-Process out/app/HeyClaude.exe -PassThru; Start-Sleep 15

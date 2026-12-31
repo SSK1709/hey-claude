@@ -1,0 +1,14 @@
+name: Something doesn't work
+description: It misheard, froze, looked wrong or didn't do what you asked
+labels: [bug]
+body:
+  - type: dropdown
+    attributes: { label: System, options: [Mac, Windows] }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: What happened?, description: "What you said or did, what you expected, and what happened instead. Leave out personal details." }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Versions, description: "Hey Claude, macOS or Windows, and the output of `claude --version`" }
+  - type: input
+    attributes: { label: Microphone and speakers, description: "For example: built-in, or a Bluetooth headset" }
