@@ -80,6 +80,7 @@ namespace HeyClaude
                     coveredVoice = voice; coveredTail = isTail;
                     var clean = result.Any(char.IsLetterOrDigit) ? result.Trim() : "";
                     var now = frozen == "" ? clean : clean == "" ? frozen : frozen + " " + clean;
+                    if (keepAll) now = Phrases.Restored(now, Text);
                     // Long dictation: settle finished parts so each pass stays fast.
                     if (keepAll && isTail && audio.Length > 15 * Rate)
                     {

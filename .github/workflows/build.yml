@@ -58,6 +58,7 @@ jobs:
         run: ./check.ps1 -Kind voice-check
       - name: Start the app
         run: |
+          ./out/app/HeyClaude.exe --load | Out-Host
           $p = Start-Process out/app/HeyClaude.exe -PassThru; Start-Sleep 15
           if ($p.HasExited) { "It quit with code $($p.ExitCode)"; exit 1 }; "Running, $([int]($p.WorkingSet64/1MB)) MB"; Stop-Process $p
       - name: Package

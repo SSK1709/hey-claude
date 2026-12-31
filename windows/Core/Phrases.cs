@@ -38,6 +38,14 @@ namespace HeyClaude
 
         public static List<string> Words(string s) =>
             Regex.Matches(s.ToLowerInvariant().Replace('’', '\''), @"[\p{L}\p{N}']+").Cast<Match>().Select(m => m.Value).ToList();
+        /// On long requests a recognizer sometimes leaves out the opening words it had heard before. Puts them back.
+        public static string Restored(string now, string old)
+        {
+            var o = old.Split(' '); var ow = o.Select(Joined).ToArray(); var head = now.Split(' ').Take(4).Select(Joined).ToArray();
+            if (head.Length < 4 || ow.Length < 5 || ow.Take(4).SequenceEqual(head)) return now;
+            for (int k = 1; k + 4 <= ow.Length; k++) if (ow.Skip(k).Take(4).SequenceEqual(head)) return string.Join(" ", o.Take(k)) + " " + now;
+            return now;
+        }
         static string Joined(string s) => string.Join(" ", Words(s));
         static HashSet<string> Set(string s) => new HashSet<string>(s.Split(','));
         static List<string[]> List(string s) => s.Split(',').Select(p => p.Split(' ')).ToList();

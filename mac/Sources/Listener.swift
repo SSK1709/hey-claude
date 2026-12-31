@@ -90,7 +90,8 @@ final class Listener {
             let w = Phrases.words(clean), lone = frozen.isEmpty && (w.count == 1 && ["yo", "yeah", "you", "your", "oh", "eo"].contains(w[0]) || w == ["e", "o"])
             if lone, result.yo != nil { yoHeard = true }
             yoText = !frozen.isEmpty ? nil : lone && yoHeard ? "Yo." : result.yo
-            let new = frozen.isEmpty ? clean : clean.isEmpty ? frozen : frozen + " " + clean
+            var new = frozen.isEmpty ? clean : clean.isEmpty ? frozen : frozen + " " + clean
+            if keepAll { new = Phrases.restored(new, from: text) }
             // Long dictation: settle finished parts so each pass stays fast.
             if keepAll, isTail, audio.count > 20 * 16000 { frozen = new; mic.drop(audio.count); coveredVoice = 0; coveredTail = false }
             if new != text { text = new; lastChange = Date(); onChange?() }

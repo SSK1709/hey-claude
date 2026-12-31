@@ -156,6 +156,8 @@ namespace HeyClaude
             Is(Phrases.Number("the second one"), 2, "the second one"); Is(Phrases.Number("ten apples"), null, "ten apples"); Is(Phrases.WantsNew("new project"), true, "new project");
             Is(Phrases.CorrectedName("no, call it sunflower"), "sunflower", "corrected name"); Is(Phrases.Unfinished("send it to"), true, "send it to"); Is(Phrases.Unfinished("send it"), false, "send it");
             Is(Phrases.Interrupts(Phrases.Words("oh wow")), false, "oh wow"); Is(Phrases.OverTalk("patient robot what about dogs", "A long tale about a patient robot.").own, 2, "own voice");
+            Is(Phrases.Restored("The river was calm today, friend", "Hey, Claude, repeat this. The river was calm"), "Hey, Claude, repeat this. The river was calm today, friend", "missing beginning");
+            Is(Phrases.Restored("Hey Claude, the river was calm", "Hey, Claude, the river"), "Hey Claude, the river was calm", "nothing missing"); Is(Phrases.Restored("What time is it now", ""), "What time is it now", "first words");
             var list = new[] { "quokka", "weather-widget", "portfolio" }.Select(x => new Project(Path.Combine(Path.GetTempPath(), x))).ToList();
             Is(Project.Match("kwoka", list)?.Name, "quokka", "kwoka"); Is(Project.Match("weather widget", list)?.Name, "weather-widget", "weather widget"); Is(Project.Match("banana", list), null, "banana");
             Is(Speaker.Clean("**Hi** [there](http://x.y) `code`"), "Hi there code", "clean"); Is(new Captions(new[] { new string('a', 130) + ".", "Second part of it." }).Pages.Count, 2, "pages");

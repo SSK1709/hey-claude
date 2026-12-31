@@ -21,6 +21,7 @@ namespace HeyClaude
             int flow = Array.IndexOf(args, "--flow"); if (flow >= 0) return Checks.Flow(args[flow + 1], Checks.Coded(), new SilentVoice());
             int voice = Array.IndexOf(args, "--voice-check"); if (voice >= 0) return VoiceCheck.Run(args[voice + 1]);
             int shoot = Array.IndexOf(args, "--shoot"); if (shoot >= 0) return Gallery.Run(args[shoot + 1]);
+            if (args.Contains("--load")) return Gallery.Load();
             using var once = new Mutex(true, "HeyClaude.single", out bool first);
             if (!first) return 0;
             return new Tray().Run();
@@ -143,6 +144,16 @@ namespace HeyClaude
             a.Preview(Phase.Working, project: P("recipe-box"), activity: "Edit app.js"); One("7-pill", Phase.Working, 1066, true);
             a.Preview(Phase.Muted); One("8-muted", Phase.Muted, 1072);
             Console.WriteLine("ok"); return 0;
+        }
+
+        /// Shows the real window for a while and reports how much of one processor core it needs.
+        public static int Load()
+        {
+            Settings.InMemory = true; Captions.Fits = Overlay.Fits; var app = new System.Windows.Application(); SilentVoice.Post = f => app.Dispatcher.BeginInvoke(f);
+            var a = new Assistant(SilentVoice.Post, new SilentVoice()); var o = new Overlay(a); a.OnPhase = o.Update;
+            a.Preview(Phase.Capturing, "What's on my calendar tomorrow, and do I need an umbrella?"); var me = Process.GetCurrentProcess(); TimeSpan from = default; var w = new Stopwatch();
+            async void Go() { await Task.Delay(2000); me.Refresh(); from = me.TotalProcessorTime; w.Start(); await Task.Delay(8000); me.Refresh(); Console.WriteLine($"window up: {(me.TotalProcessorTime - from).TotalSeconds / w.Elapsed.TotalSeconds:P0} of a core, drawn by {(System.Windows.Media.RenderCapability.Tier >> 16 > 0 ? "graphics card" : "processor")}, visible {o.IsVisible}"); app.Shutdown(); }
+            app.Startup += (_, __) => Go(); return app.Run();
         }
     }
 

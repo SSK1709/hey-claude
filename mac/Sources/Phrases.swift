@@ -28,6 +28,14 @@ enum Phrases {
     static func likeSingleWake(_ s: String) -> Bool {
         ["yo", "yeah", "yea", "ya", "yes", "yep", "you", "your", "oh", "eo", "no", "claude", "claud", "klaud", "klaude", "cloud", "clod", "clawed", "clyde", "claw", "clause", "called"].contains(words(s).first ?? "")
     }
+    /// On long requests the recognizer sometimes leaves out the opening words it had heard before. Puts them back.
+    static func restored(_ new: String, from old: String) -> String {
+        let o = old.split(separator: " "), n = new.split(separator: " ")
+        let ow = o.map { words(String($0)).joined() }, head = n.prefix(4).map { words(String($0)).joined() }
+        guard head.count == 4, ow.count > 4, Array(ow.prefix(4)) != head,
+              let k = (1...(ow.count - 4)).first(where: { Array(ow[$0..<$0 + 4]) == head }) else { return new }
+        return o.prefix(k).joined(separator: " ") + " " + new
+    }
     static func words(_ s: String) -> [String] {
         s.lowercased().replacingOccurrences(of: "’", with: "'")
             .components(separatedBy: CharacterSet.alphanumerics.union(["'"]).inverted).filter { !$0.isEmpty }
