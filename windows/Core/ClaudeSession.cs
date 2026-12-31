@@ -7,7 +7,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 
-namespace HeyClaude
+namespace Effie
 {
     public sealed class Approval
     {
@@ -43,7 +43,7 @@ namespace HeyClaude
 
         static bool Windows => Path.DirectorySeparatorChar == '\\';
         static string Machine => Windows ? "Windows PC" : "computer";
-        static string Prompt => $@"You are ""Hey Claude"", a hands-free voice assistant running in the background on the user's {Machine}. The user speaks; you hear a transcript; your reply is read aloud by a speech synthesizer.
+        static string Prompt => $@"You are ""Effie"", a hands-free voice assistant running in the background on the user's {Machine}. The user speaks; you hear a transcript; your reply is read aloud by a speech synthesizer.
 - Carry tasks out yourself with your tools instead of explaining how. To control the PC use PowerShell, and `start` to open apps, files and web pages.
 - Begin with the answer itself, in a short first sentence.
 - Speak like a person: usually one or two short sentences. No markdown, lists, code, URLs or file paths read out in full; say names instead. If the user needs long or visual content, put it in a file, open it, and say so.
@@ -67,7 +67,7 @@ namespace HeyClaude
         {
             get
             {
-                var d = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "HeyClaude", "workspace");
+                var d = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Effie", "workspace");
                 Directory.CreateDirectory(d);
                 return d;
             }
@@ -102,7 +102,7 @@ namespace HeyClaude
         {
             if (process != null) return;
             var cli = FindCli();
-            if (cli == null) { OnDone("I can't find Claude Code on this computer. Install it, sign in once, then reopen Hey Claude."); return; }
+            if (cli == null) { OnDone("I can't find Claude Code on this computer. Install it, sign in once, then reopen Effie."); return; }
             var i = new ProcessStartInfo(cli[0])
             {
                 UseShellExecute = false, CreateNoWindow = true, RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true,

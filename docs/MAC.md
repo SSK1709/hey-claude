@@ -15,7 +15,7 @@ Swift, no third-party code. Paths here are inside [`mac/`](../mac).
 - `Sources/Clawd.swift`: the character. Each mood (idle, listening, working, speaking, asking, sad) is a pose in `Pose.of`.
 - `Sources/Liquid.swift`: the Iris Ember colors, the merging-bubble shape and the mode slider.
 - `Sources/Overlay.swift`: the glass window.
-- Preview without a microphone or Claude: `"build/Hey Claude.app/Contents/MacOS/HeyClaude" --ui idle,listen,heard,work,reply,choose,code,mini,approve,fail --backdrop=dark` (or `light`, `photo`).
+- Preview without a microphone or Claude: `"build/Effie.app/Contents/MacOS/Effie" --ui idle,listen,heard,work,reply,choose,code,mini,approve,fail --backdrop=dark` (or `light`, `photo`).
 
 ## New projects
 Say "start a new project" (optionally "called …" and "that …"), pick **New project** in the list, or use the menu. The folder is created beside most of your existing projects (`Project.parent`). It never replaces an existing folder.
@@ -36,10 +36,10 @@ During a conversation the microphone uses macOS echo cancelling (`Listener.setEc
 `Phrases.goodbye` recognizes remarks made up entirely of sign-off words ("okay, that's it, thanks") and closes the bubble at once. `./test-bye.sh` checks what should and shouldn't count.
 
 ## If it ever freezes
-The audio engine must never wait for the main thread or the other way round (see the note in `Listener.swift`). Check with `open -n --stdout /tmp/stress.txt "build/Hey Claude.app" --args --mic-stress`, which switches the microphone for 45 seconds and prints OK or FROZEN.
+The audio engine must never wait for the main thread or the other way round (see the note in `Listener.swift`). Check with `open -n --stdout /tmp/stress.txt "build/Effie.app" --args --mic-stress`, which switches the microphone for 45 seconds and prints OK or FROZEN.
 
 ## Camera
-"Take a photo" makes Claude run the app's own `--photo` command (`Sources/Photo.swift`), which turns the camera on for about two seconds. Set `HEYCLAUDE_FAKE_PHOTO=/some/picture.jpg` to test without the camera.
+"Take a photo" makes Claude run the app's own `--photo` command (`Sources/Photo.swift`), which turns the camera on for about two seconds. Set `EFFIE_FAKE_PHOTO=/some/picture.jpg` to test without the camera.
 
 ## Text on screen
 A reply is split into three-line passages (`Sources/Captions.swift`) that change as the voice reaches them. The arrow, or "show me the whole thing", shows all of it (`Phrases.look`). `./test-text.sh` checks this.

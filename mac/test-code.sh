@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tests Claude Code mode by voice, in throwaway folders only.
-cd "$(dirname "$0")"; B="$PWD/build/Hey Claude.app/Contents/MacOS/HeyClaude"; T=$(mktemp -d); cd "$T"
+cd "$(dirname "$0")"; B="$PWD/build/Effie.app/Contents/MacOS/Effie"; T=$(mktemp -d); cd "$T"
 for s in A B C; do mkdir -p $s/{beacon,quokka,maple,sundial-os,Almanac,"Coffee Dashboard Source"}; done
 mkdir -p clips; mk(){ say -v "$2" -o clips/$1.wav --file-format=WAVE --data-format=LEF32@16000 "$3"; }
 printf 'def total(prices):\n    return sum(prices) - 1\n' > A/maple/cart.py

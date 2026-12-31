@@ -4,7 +4,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-namespace HeyClaude
+namespace Effie
 {
     struct V3 { public double X, Y, Z; public V3(double x, double y, double z) { X = x; Y = y; Z = z; }
         public static V3 operator +(V3 a, V3 b) => new V3(a.X + b.X, a.Y + b.Y, a.Z + b.Z);

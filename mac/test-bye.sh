@@ -1,6 +1,6 @@
 #!/bin/bash
 # Signing off: what must close the bubble at once, and what must not. Silent; uses a little of your plan.
-cd "$(dirname "$0")"; B="$PWD/build/Hey Claude.app/Contents/MacOS/HeyClaude"
+cd "$(dirname "$0")"; B="$PWD/build/Effie.app/Contents/MacOS/Effie"
 "$B" --goodbyes <<'X'
 clear||That's it, thanks.
 clear||Okay, that’s it. Thank you, Claude!

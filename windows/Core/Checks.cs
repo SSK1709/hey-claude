@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text.Json;
 using System.Threading;
 
-namespace HeyClaude
+namespace Effie
 {
     /// How the self-tests speak and hear: real audio on Windows, or coded words anywhere.
     public sealed class Speech { public Func<string, float[]> Make; public Func<float[], string> Hear; }
@@ -110,7 +110,7 @@ namespace HeyClaude
             var f = flows.First(x => x.name == name); var queue = new BlockingCollection<Action>(); void Post(Action g) => queue.Add(g);
             Settings.InMemory = true; SilentVoice.Post = Post; var self = Process.GetCurrentProcess().MainModule.FileName;
             ClaudeSession.TestCommand = Path.GetFileNameWithoutExtension(self) == "dotnet" ? new List<string> { self, typeof(Checks).Assembly.Location, "--fake-claude" } : new List<string> { self, "--fake-claude" };
-            var dir = Path.Combine(Path.GetTempPath(), "heyclaude-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(dir); Project.TestFolder = dir;
+            var dir = Path.Combine(Path.GetTempPath(), "effie-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(dir); Project.TestFolder = dir;
             var log = new List<string>(); var t0 = DateTime.UtcNow; var a = new Assistant(Post, voice);
             a.Log = (k, v) => { log.Add(k + ":" + v); Console.WriteLine($"  {(DateTime.UtcNow - t0).TotalSeconds,6:F2} {k}: {v}"); };
             a.Listener.Transcribe = speech.Hear;

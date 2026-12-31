@@ -5,7 +5,7 @@ using System.Security.Cryptography;
 using System.Threading.Tasks;
 using SherpaOnnx;
 
-namespace HeyClaude
+namespace Effie
 {
     /// The speech recognition model (Moonshine base, MIT licensed). Downloaded once, then everything is transcribed on this PC.
     public static class Model
@@ -17,8 +17,8 @@ namespace HeyClaude
             ("uncached_decode.int8.onnx", 122120451, "c01f4b35093bcac20d352d23a75a539e772964579f9d024a90e5e6f09cae9987"),
             ("cached_decode.int8.onnx", 99983837, "2db74e51cedf64a8b1be3c8192e0bb5e4923af0e90bd9e87f8e8771873f8ea03"),
             ("tokens.txt", 436688, "1165c2aeb9f72f457a83be2d459a09054f27490acd9b41bd43794dfd25e296ea") };
-        public static string Folder => Environment.GetEnvironmentVariable("HEYCLAUDE_MODEL")
-            ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "HeyClaude", "moonshine-base-en-1");
+        public static string Folder => Environment.GetEnvironmentVariable("EFFIE_MODEL")
+            ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Effie", "moonshine-base-en-1");
 
         /// Fetches whatever is missing. Each file is checked against a known fingerprint before it is used.
         public static async Task Fetch(Action<double> progress)

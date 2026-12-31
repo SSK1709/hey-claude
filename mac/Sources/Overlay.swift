@@ -39,9 +39,9 @@ struct OverlayView: View {
         case .working: a.activity.isEmpty ? (a.project.map { "Working in \($0.name)" } ?? "Working on it") : a.activity
         case .speaking: a.project?.name ?? "Claude"
         case .approval: "Needs your OK"
-        case .failed: "Hey Claude can't listen"
+        case .failed: "Effie can't listen"
         case .hushed: "Muted"
-        default: "Hey Claude"
+        default: "Effie"
         }
     }
     private var target: CGSize { stage.open ? content : CGSize(width: 30, height: 30) }

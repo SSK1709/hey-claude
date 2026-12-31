@@ -1,7 +1,7 @@
 #!/bin/bash
 # The text on screen must follow the voice, and "show me the whole thing" must expand it without stopping the voice.
 # Silent; uses a little of your plan.
-cd "$(dirname "$0")"; B="$PWD/build/Hey Claude.app/Contents/MacOS/HeyClaude"
+cd "$(dirname "$0")"; B="$PWD/build/Effie.app/Contents/MacOS/Effie"
 "$B" --looks <<'X'
 expand|Expand.
 expand|Can you expand that please?

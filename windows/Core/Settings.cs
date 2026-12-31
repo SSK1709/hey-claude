@@ -4,13 +4,13 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 
-namespace HeyClaude
+namespace Effie
 {
     /// A small settings file in the user's app data folder. Tests keep theirs in memory only.
     public static class Settings
     {
         public static bool InMemory;
-        static readonly string file = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "HeyClaude", "settings.json");
+        static readonly string file = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Effie", "settings.json");
         static Dictionary<string, string> data;
 
         static Dictionary<string, string> Data

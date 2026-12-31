@@ -1,6 +1,6 @@
 #!/bin/bash
 # Plays synthetic speech through the real app and Claude (uses a little of your plan). Takes about 45 seconds.
-cd "$(dirname "$0")"; B="$PWD/build/Hey Claude.app/Contents/MacOS/HeyClaude"; T=$(mktemp -d); cd "$T"
+cd "$(dirname "$0")"; B="$PWD/build/Effie.app/Contents/MacOS/Effie"; T=$(mktemp -d); cd "$T"
 mk(){ say -v "$2" -o $1.wav --file-format=WAVE --data-format=LEF32@16000 "$3"; }
 mk cap Samantha "Hey Claude, what's the capital of Australia?"
 mk pop Samantha "And roughly how many people live there?"

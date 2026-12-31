@@ -10,16 +10,16 @@ With the .NET 10 SDK:
 
 ```powershell
 cd windows
-dotnet publish HeyClaude.csproj -c Release -o out/app
-out/app/HeyClaude.exe
+dotnet publish Effie.csproj -c Release -o out/app
+out/app/Effie.exe
 ```
 
 ## Checks
 ```powershell
-out/app/HeyClaude.exe --check | Out-Host          # phrases
+out/app/Effie.exe --check | Out-Host          # phrases
 ./check.ps1 -Kind flow                            # scripted conversations, no sound needed
 ./check.ps1 -Kind voice-check                     # the same, spoken by Windows voices and heard by the real recognizer
-out/app/HeyClaude.exe --shoot out/pictures | Out-Host   # a picture of every state
+out/app/Effie.exe --shoot out/pictures | Out-Host   # a picture of every state
 ```
 The conversations use a scripted stand-in for Claude (`FakeClaude` in `Core/Checks.cs`), so they cost nothing. GitHub Actions runs all of these on every push.
 

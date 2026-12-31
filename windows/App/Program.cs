@@ -9,7 +9,7 @@ using System.Windows.Interop;
 using System.Windows.Threading;
 using WF = System.Windows.Forms;
 
-namespace HeyClaude
+namespace Effie
 {
     public static class Program
     {
@@ -24,7 +24,7 @@ namespace HeyClaude
             int voice = Array.IndexOf(args, "--voice-check"); if (voice >= 0) return VoiceCheck.Run(args[voice + 1]);
             int shoot = Array.IndexOf(args, "--shoot"); if (shoot >= 0) return Gallery.Run(args[shoot + 1]);
             if (args.Contains("--load")) return Gallery.Load();
-            using var once = new Mutex(true, "HeyClaude.single", out bool first);
+            using var once = new Mutex(true, "Effie.single", out bool first);
             if (!first) return 0;
             return new Tray().Run();
         }
@@ -44,7 +44,7 @@ namespace HeyClaude
             a = new Assistant(post, new WindowsVoice(post)); overlay = new Overlay(a); a.OnPhase = overlay.Update; a.Sound = Chime.Play; a.OpenLink = Open;
             a.Claude.Model = Settings.Get("model", "opus"); a.Claude.Mode = Settings.Get("mode", "auto"); a.Speaker.Muted = Settings.Bool("quiet", false);
             mic.OnSound = a.Listener.Feed; mic.OnStop = _ => post(() => retry = DateTime.UtcNow);
-            icon.Icon = System.Drawing.Icon.ExtractAssociatedIcon(Environment.ProcessPath); icon.Text = "Hey Claude"; icon.Visible = true;
+            icon.Icon = System.Drawing.Icon.ExtractAssociatedIcon(Environment.ProcessPath); icon.Text = "Effie"; icon.Visible = true;
             icon.ContextMenuStrip = new WF.ContextMenuStrip(); icon.ContextMenuStrip.Opening += (_, e) => { Fill(icon.ContextMenuStrip.Items); e.Cancel = false; };
             icon.MouseClick += (_, e) => { if (e.Button == WF.MouseButtons.Left && ready) a.Toggle(); };
         }
@@ -52,7 +52,7 @@ namespace HeyClaude
 
         public int Run()
         {
-            keys = new HwndSource(new HwndSourceParameters("Hey Claude keys") { ParentWindow = new IntPtr(-3), WindowStyle = 0 });
+            keys = new HwndSource(new HwndSourceParameters("Effie keys") { ParentWindow = new IntPtr(-3), WindowStyle = 0 });
             keys.AddHook((IntPtr h, int m, IntPtr w, IntPtr l, ref bool done) => { if (m == 0x0312 && ready) { a.Toggle(); done = true; } return IntPtr.Zero; });
             hotkey = RegisterHotKey(keys.Handle, 1, 0x4003, 0x20);          // Ctrl+Alt+Space
             var tick = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(40) }; tick.Tick += (_, __) => { if (ready) { a.Tick(); Watch(); } }; tick.Start();
@@ -71,7 +71,7 @@ namespace HeyClaude
             catch (Exception e) { Fail("Speech recognition isn't ready. " + e.Message + " Choose Try Again in the tray menu."); return; }
             if (!StartMic()) { Fail("I can't use the microphone. Check that one is connected, and that desktop apps may use it in Windows Settings, Privacy, Microphone."); return; }
             bool first = !Settings.Bool("welcomed", false); ready = true; a.Begin(); a.Claude.Start();
-            if (first && a.Phase != Phase.Failed) { Settings.Set("welcomed", true); if (ClaudeSession.FindCli() != null) a.Announce("I'm ready. Say Hey Claude, then whatever you need."); }
+            if (first && a.Phase != Phase.Failed) { Settings.Set("welcomed", true); if (ClaudeSession.FindCli() != null) a.Announce("I'm ready. Say Effie, then whatever you need."); }
         }
         void Fail(string s) { ready = false; a.Fail(s); }
         bool StartMic() { try { mic.Start(); return true; } catch (Exception e) when (e is COMException || e is InvalidOperationException || e is UnauthorizedAccessException || e is ArgumentException || e is NotSupportedException) { return false; } }
@@ -114,7 +114,7 @@ namespace HeyClaude
             Add("Keep Listening After Replies", () => a.FollowUps = !a.FollowUps, a.FollowUps);
             Add("Interrupt by Talking (Use Headphones)", () => a.TalkOver = !a.TalkOver, a.TalkOver);
             Add("Open at Login", () => Login(!LoginOn), LoginOn);
-            Line(); Add("Quit Hey Claude", () => app.Shutdown());
+            Line(); Add("Quit Effie", () => app.Shutdown());
         }
         void Try(string v) { Settings.Set("voice", v); if (a.Phase == Phase.Idle) a.Announce("Hi, this is how I sound."); }
         void Pick()
@@ -124,8 +124,8 @@ namespace HeyClaude
             var p = new Project(d.SelectedPath); Project.Remember(p); a.SetProject(p);
         }
         const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-        static bool LoginOn { get { using var k = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(RunKey); return k?.GetValue("HeyClaude") != null; } }
-        static void Login(bool on) { using var k = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(RunKey); if (on) k.SetValue("HeyClaude", "\"" + Environment.ProcessPath + "\""); else k.DeleteValue("HeyClaude", false); }
+        static bool LoginOn { get { using var k = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(RunKey); return k?.GetValue("Effie") != null; } }
+        static void Login(bool on) { using var k = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(RunKey); if (on) k.SetValue("Effie", "\"" + Environment.ProcessPath + "\""); else k.DeleteValue("Effie", false); }
     }
 
     /// Pictures of every state, for checking the design.

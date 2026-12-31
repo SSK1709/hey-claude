@@ -1,6 +1,6 @@
 #!/bin/bash
 # Mute mode: what turns it on and off, and that nothing else gets a reaction in between. Silent; uses a little of your plan.
-cd "$(dirname "$0")"; B="$PWD/build/Hey Claude.app/Contents/MacOS/HeyClaude"
+cd "$(dirname "$0")"; B="$PWD/build/Effie.app/Contents/MacOS/Effie"
 "$B" --mutes <<'X'
 mute|Mute mode.
 mute|Claude mute.

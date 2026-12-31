@@ -80,7 +80,7 @@ final class Assistant: ObservableObject {
             try await listener.prepare()
             if mic {
                 guard await AVCaptureDevice.requestAccess(for: .audio) else {
-                    fail("Microphone access is off. Turn it on in System Settings, Privacy & Security, Microphone, then reopen Hey Claude."); return
+                    fail("Microphone access is off. Turn it on in System Settings, Privacy & Security, Microphone, then reopen Effie."); return
                 }
                 try listener.startMic()
             }

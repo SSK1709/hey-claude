@@ -1,6 +1,6 @@
 #!/bin/bash
 # Wake words by voice: which remarks wake the app, and which must not. Uses a little of your plan.
-cd "$(dirname "$0")"; B="$PWD/build/Hey Claude.app/Contents/MacOS/HeyClaude"; T=$(mktemp -d); cd "$T"
+cd "$(dirname "$0")"; B="$PWD/build/Effie.app/Contents/MacOS/Effie"; T=$(mktemp -d); cd "$T"
 n=0; t(){ n=$((n+1)); say -v "$2" -o $n.wav --file-format=WAVE --data-format=LEF32@16000 "$3"; echo "$1|$2|$3" > $n.txt; }
 for v in Samantha Daniel Karen; do
 t wake $v "Claude, what is two plus two?"

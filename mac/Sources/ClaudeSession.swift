@@ -35,7 +35,7 @@ final class ClaudeSession {
     private(set) var busy = false
 
     static let prompt = """
-    You are "Hey Claude", a hands-free voice assistant running in the background on the user's Mac. \
+    You are "Effie", a hands-free voice assistant running in the background on the user's Mac. \
     The user speaks; you hear a transcript; your reply is read aloud by a speech synthesizer.
     - Carry tasks out yourself with your tools instead of explaining how. For Mac control use `open`, `osascript` and `shortcuts`.
     - Begin with the answer itself, in a short first sentence.
@@ -85,7 +85,7 @@ final class ClaudeSession {
 
     func start() {
         guard process == nil else { return }
-        guard let cli = Self.findCLI() else { onDone?("I can't find Claude Code on this Mac. Install it, sign in once, then reopen Hey Claude."); return }
+        guard let cli = Self.findCLI() else { onDone?("I can't find Claude Code on this Mac. Install it, sign in once, then reopen Effie."); return }
         let p = Process()
         p.executableURL = URL(fileURLWithPath: cli)
         p.arguments = ["-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",

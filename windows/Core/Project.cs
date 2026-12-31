@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 
-namespace HeyClaude
+namespace Effie
 {
     /// A folder to work on in Claude Code mode.
     public sealed class Project : IEquatable<Project>

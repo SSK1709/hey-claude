@@ -1,6 +1,6 @@
 #!/bin/bash
 # Talking over Claude's reply: what must interrupt it, and what must not. Silent; uses a little of your plan.
-cd "$(dirname "$0")"; B="$PWD/build/Hey Claude.app/Contents/MacOS/HeyClaude"; T=$(mktemp -d); cd "$T"
+cd "$(dirname "$0")"; B="$PWD/build/Effie.app/Contents/MacOS/Effie"; T=$(mktemp -d); cd "$T"
 mk(){ say -v "$2" -o $1.wav --file-format=WAVE --data-format=LEF32@16000 "$3"; }
 mk ask Samantha "Hey Claude, repeat exactly this. The river was calm that morning, and the old boat drifted slowly past the village. Nobody noticed it at first. The bakery had just opened, and warm bread filled the air."
 n=0; t(){ n=$((n+1)); mk c$n "$2" "$3"; echo "$1|$3" > c$n.txt; "$B" --sim --speak --silent idle:ask.wav speaking:c$n.wav > c$n.log 2>&1 & }

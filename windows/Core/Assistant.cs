@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
-namespace HeyClaude
+namespace Effie
 {
     public enum Phase { Starting, Idle, Capturing, Followup, Working, Speaking, Approval, Paused, Failed, Muted }
 

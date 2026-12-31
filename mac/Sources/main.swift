@@ -38,7 +38,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         case .hushed: "speaker.slash.fill"
         default: "waveform"
         }
-        item.button?.image = NSImage(systemSymbolName: s, accessibilityDescription: "Hey Claude, \(p.rawValue)")
+        item.button?.image = NSImage(systemSymbolName: s, accessibilityDescription: "Effie, \(p.rawValue)")
     }
 
     func registerHotKey() {
@@ -104,7 +104,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         add("Interrupt by Talking", #selector(talkOver), on: a.talkOver)
         add("Open at Login", #selector(login), on: SMAppService.mainApp.status == .enabled)
         m.addItem(.separator())
-        add("Quit Hey Claude", #selector(quit))
+        add("Quit Effie", #selector(quit))
     }
     @objc func pause() { a.setPaused(a.phase != .paused) }
     @objc func hush() { if a.hushed { a.unmute() } else { a.hush() } }
@@ -342,7 +342,7 @@ enum Gallery {
             case "click-code": o.press(x: 339, fromTop: 24)
             case "click-assistant": o.press(x: 294, fromTop: 24)
             case "muted": a.preview(.hushed)
-            case "fail": a.preview(.failed, problem: "Microphone access is off. Turn it on in System Settings, Privacy & Security, Microphone, then reopen Hey Claude.")
+            case "fail": a.preview(.failed, problem: "Microphone access is off. Turn it on in System Settings, Privacy & Security, Microphone, then reopen Effie.")
             default: a.preview(.idle)
             }
             print(Date().timeIntervalSince1970, s, a.phase, a.choices.count, a.project?.name ?? "-"); fflush(stdout)

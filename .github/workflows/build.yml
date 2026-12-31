@@ -22,14 +22,14 @@ jobs:
       - name: Phrase checks
         working-directory: mac
         run: for f in bye text mute; do sed '/^T=/,$d' test-$f.sh | bash -e; done
-      - run: ditto -c -k --keepParent "mac/build/Hey Claude.app" HeyClaude-Mac.zip
+      - run: ditto -c -k --keepParent "mac/build/Effie.app" Effie-Mac.zip
       - uses: actions/upload-artifact@v7
-        with: { name: mac, path: HeyClaude-Mac.zip, if-no-files-found: error }
+        with: { name: mac, path: Effie-Mac.zip, if-no-files-found: error }
   windows:
     runs-on: windows-latest
     timeout-minutes: 30
     defaults: { run: { working-directory: windows, shell: pwsh } }
-    env: { HEYCLAUDE_MODEL: "${{ github.workspace }}\\model" }
+    env: { EFFIE_MODEL: "${{ github.workspace }}\\model" }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
@@ -39,7 +39,7 @@ jobs:
       - name: Build
         run: |
           $v = if ($env:GITHUB_REF_NAME -like 'v*') { $env:GITHUB_REF_NAME.Substring(1) } else { '1.0.0' }
-          dotnet publish HeyClaude.csproj -c Release -o out/app "-p:Version=$v"
+          dotnet publish Effie.csproj -c Release -o out/app "-p:Version=$v"
           if ($LASTEXITCODE) { exit 1 }
           # The speech library needs Microsoft's C++ runtime, which not every PC has.
           $crt = Get-ChildItem "$env:ProgramFiles\Microsoft Visual Studio\*\*\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT" -Directory | Sort-Object FullName | Select-Object -Last 1
@@ -47,36 +47,36 @@ jobs:
           Copy-Item ../LICENSE, THIRD-PARTY.txt out/app
           "VERSION=$v" >> $env:GITHUB_ENV
       - name: Phrase checks
-        run: ./out/app/HeyClaude.exe --check | Out-Host; if ($LASTEXITCODE) { exit 1 }
+        run: ./out/app/Effie.exe --check | Out-Host; if ($LASTEXITCODE) { exit 1 }
       - name: Conversations
         run: ./check.ps1 -Kind flow
       - name: Pictures of the window
-        run: ./out/app/HeyClaude.exe --shoot out/pictures | Out-Host; if ($LASTEXITCODE) { exit 1 }
+        run: ./out/app/Effie.exe --shoot out/pictures | Out-Host; if ($LASTEXITCODE) { exit 1 }
       - uses: actions/upload-artifact@v7
         with: { name: windows-pictures, path: windows/out/pictures }
       - name: Conversations with real speech
         run: ./check.ps1 -Kind voice-check
       - name: Start the app
         run: |
-          ./out/app/HeyClaude.exe --load | Out-Host
-          $p = Start-Process out/app/HeyClaude.exe -PassThru; Start-Sleep 15
+          ./out/app/Effie.exe --load | Out-Host
+          $p = Start-Process out/app/Effie.exe -PassThru; Start-Sleep 15
           if ($p.HasExited) { "It quit with code $($p.ExitCode)"; exit 1 }; "Running, $([int]($p.WorkingSet64/1MB)) MB"; Stop-Process $p
       - name: Package
         run: |
-          Compress-Archive out/app/* out/HeyClaude-Windows-Portable.zip
+          Compress-Archive out/app/* out/Effie-Windows-Portable.zip
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
           & $iscc /Qp "/DVersion=$env:VERSION" installer.iss; if ($LASTEXITCODE) { exit 1 }
       - name: Install, start and uninstall
         run: |
-          Start-Process out/HeyClaude-Windows-Setup.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES' -Wait
-          $at = "$env:LOCALAPPDATA\Programs\Hey Claude"
-          $p = Start-Process "$at\HeyClaude.exe" -PassThru; Start-Sleep 10
+          Start-Process out/Effie-Windows-Setup.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES' -Wait
+          $at = "$env:LOCALAPPDATA\Programs\Effie"
+          $p = Start-Process "$at\Effie.exe" -PassThru; Start-Sleep 10
           if ($p.HasExited) { "The installed app quit"; exit 1 }
           Start-Process "$at\unins000.exe" -ArgumentList '/VERYSILENT' -Wait; Start-Sleep 5
-          if (Test-Path "$at\HeyClaude.exe") { "Uninstalling left the app behind"; exit 1 }; "Installer works"
+          if (Test-Path "$at\Effie.exe") { "Uninstalling left the app behind"; exit 1 }; "Installer works"
       - uses: actions/upload-artifact@v7
-        with: { name: windows, path: "windows/out/HeyClaude-Windows-*", if-no-files-found: error }
+        with: { name: windows, path: "windows/out/Effie-Windows-*", if-no-files-found: error }
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [mac, windows]
@@ -89,4 +89,4 @@ jobs:
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           mkdir up && mv files/mac/* files/windows/* up/ && cd up && sha256sum * > SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" * --title "Hey Claude ${GITHUB_REF_NAME#v}" --notes-file ../docs/RELEASE.md
+          gh release create "$GITHUB_REF_NAME" * --title "Effie ${GITHUB_REF_NAME#v}" --notes-file ../docs/RELEASE.md

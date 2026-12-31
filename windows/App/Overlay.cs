@@ -15,7 +15,7 @@ using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
-namespace HeyClaude
+namespace Effie
 {
     /// Floats at the top of the screen without taking the keyboard from other apps. Clicks outside the bubble pass through.
     public sealed class Overlay : Window
@@ -43,7 +43,7 @@ namespace HeyClaude
         {
             a = assistant;
             WindowStyle = WindowStyle.None; AllowsTransparency = true; Background = null; Topmost = true; ShowInTaskbar = false; ShowActivated = false; ResizeMode = ResizeMode.NoResize;
-            Title = "Hey Claude"; Width = Wide; Height = High; FontFamily = font; UseLayoutRounding = true;
+            Title = "Effie"; Width = Wide; Height = High; FontFamily = font; UseLayoutRounding = true;
             TextBlock Text(double size, double opacity = 1, bool bold = false) => new TextBlock { FontSize = size, Foreground = Ink.White(opacity), FontWeight = bold ? FontWeights.SemiBold : FontWeights.Normal, TextWrapping = TextWrapping.Wrap };
             title = Text(14, 1, true); title.TextWrapping = TextWrapping.NoWrap; title.TextTrimming = TextTrimming.CharacterEllipsis; title.VerticalAlignment = VerticalAlignment.Center; title.Margin = new Thickness(9, 0, 8, 1);
             heard = Text(15); heard.MaxHeight = 82; passage = Text(13.5); full = Text(13.5); note = Text(13); summary = Text(13.5, 1, true); detail = Text(11.5); detail.FontFamily = mono; detail.Margin = new Thickness(9);
@@ -171,9 +171,9 @@ namespace HeyClaude
                     case Phase.Working: return a.Activity != "" ? a.Activity : a.Project != null ? "Working in " + a.Project.Name : "Working on it";
                     case Phase.Speaking: return a.Project?.Name ?? "Claude";
                     case Phase.Approval: return "Needs your OK";
-                    case Phase.Failed: return "Hey Claude can't listen";
+                    case Phase.Failed: return "Effie can't listen";
                     case Phase.Muted: return "Muted";
-                    default: return "Hey Claude";
+                    default: return "Effie";
                 }
             }
         }

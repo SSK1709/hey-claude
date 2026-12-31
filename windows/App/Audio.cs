@@ -7,7 +7,7 @@ using NAudio.CoreAudioApi;
 using NAudio.Wave;
 using Windows.Media.SpeechSynthesis;
 
-namespace HeyClaude
+namespace Effie
 {
     /// Turns sound at any rate into 16 kHz mono.
     public sealed class Resampler

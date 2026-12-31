@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 
-namespace HeyClaude
+namespace Effie
 {
     /// What the user's words mean to the app itself. Mirrors mac/Sources/Phrases.swift and Projects.swift.
     public static class Phrases

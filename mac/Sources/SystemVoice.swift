@@ -51,7 +51,7 @@ final class SystemVoice: NSObject, NSSpeechSynthesizerDelegate, AVAudioPlayerDel
         guard Date().timeIntervalSince(warmed) > 60, queue.isEmpty else { return }
         warmed = Date()
         warmer = NSSpeechSynthesizer(voice: nil)
-        warmer?.startSpeaking("Ready.", to: FileManager.default.temporaryDirectory.appendingPathComponent("heyclaude-warm.aiff"))
+        warmer?.startSpeaking("Ready.", to: FileManager.default.temporaryDirectory.appendingPathComponent("effie-warm.aiff"))
     }
 
     func stop() {
@@ -83,7 +83,7 @@ final class SystemVoice: NSObject, NSSpeechSynthesizerDelegate, AVAudioPlayerDel
         }
         // Prepare the next sentence.
         if renderItem == nil, let n = queue.dropFirst(playing ? 1 : 0).first(where: { !$0.ready && !$0.rendering }) {
-            let f = FileManager.default.temporaryDirectory.appendingPathComponent("heyclaude-\(UUID().uuidString).aiff")
+            let f = FileManager.default.temporaryDirectory.appendingPathComponent("effie-\(UUID().uuidString).aiff")
             let s = NSSpeechSynthesizer(voice: nil)
             s?.delegate = self
             n.file = f

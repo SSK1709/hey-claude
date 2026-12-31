@@ -51,7 +51,7 @@ final class Listener {
         let t = SpeechTranscriber(locale: locale, preset: .transcription)
         if let r = try await AssetInventory.assetInstallationRequest(supporting: [t]) { try await r.downloadAndInstall() }
         guard let f = await SpeechAnalyzer.bestAvailableAudioFormat(compatibleWith: [t]) else {
-            throw NSError(domain: "HeyClaude", code: 1, userInfo: [NSLocalizedDescriptionKey: "Speech recognition isn't available on this Mac"])
+            throw NSError(domain: "Effie", code: 1, userInfo: [NSLocalizedDescriptionKey: "Speech recognition isn't available on this Mac"])
         }
         format = f
         _ = try? await Self.transcribe([Float](repeating: 0, count: 8000), locale, f)   // load the model now
@@ -227,7 +227,7 @@ final class Listener {
         }
         let f = n.outputFormat(forBus: 0)
         guard f.sampleRate > 0, f.channelCount > 0 else {
-            throw NSError(domain: "HeyClaude", code: 2, userInfo: [NSLocalizedDescriptionKey: "No microphone found"])
+            throw NSError(domain: "Effie", code: 2, userInfo: [NSLocalizedDescriptionKey: "No microphone found"])
         }
         tap(n, f, mic, ObjectIdentifier(e))
         e.prepare()

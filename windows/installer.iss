@@ -4,34 +4,40 @@
 #endif
 [Setup]
 AppId={{6E0B6B5C-2C5E-4C3B-9E55-8D1B0F6C7A21}
-AppName=Hey Claude
+AppName=Effie
 AppVersion={#Version}
 AppPublisher=SSK1709
-AppPublisherURL=https://github.com/SSK1709/hey-claude
-DefaultDirName={localappdata}\Programs\Hey Claude
+AppPublisherURL=https://github.com/SSK1709/effie
+DefaultDirName={localappdata}\Programs\Effie
 DisableProgramGroupPage=yes
 DisableDirPage=yes
+UsePreviousAppDir=no
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.19041
 OutputDir=out
-OutputBaseFilename=HeyClaude-Windows-Setup
+OutputBaseFilename=Effie-Windows-Setup
 SetupIconFile=icon.ico
-UninstallDisplayIcon={app}\HeyClaude.exe
+UninstallDisplayIcon={app}\Effie.exe
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
 CloseApplications=yes
+[InstallDelete]
+; Left over from versions named Hey Claude
+Type: files; Name: "{app}\HeyClaude.*"
+Type: files; Name: "{userprograms}\Hey Claude.lnk"
 [Files]
 Source: "out\app\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
 [Icons]
-Name: "{userprograms}\Hey Claude"; Filename: "{app}\HeyClaude.exe"
+Name: "{userprograms}\Effie"; Filename: "{app}\Effie.exe"
 [Run]
-Filename: "{app}\HeyClaude.exe"; Description: "Start Hey Claude"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Effie.exe"; Description: "Start Effie"; Flags: nowait postinstall skipifsilent
 [UninstallRun]
-Filename: "{sys}\taskkill.exe"; Parameters: "/IM HeyClaude.exe /F"; Flags: runhidden; RunOnceId: "stop"
+Filename: "{sys}\taskkill.exe"; Parameters: "/IM Effie.exe /F"; Flags: runhidden; RunOnceId: "stop"
 [UninstallDelete]
-Type: filesandordirs; Name: "{localappdata}\HeyClaude\moonshine-base-en-1"
+Type: filesandordirs; Name: "{localappdata}\Effie\moonshine-base-en-1"
 [Registry]
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueName: "HeyClaude"; ValueType: none; Flags: deletevalue uninsdeletevalue
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueName: "HeyClaude"; ValueType: none; Flags: deletevalue
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueName: "Effie"; ValueType: none; Flags: deletevalue uninsdeletevalue

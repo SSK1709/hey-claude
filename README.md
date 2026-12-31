@@ -1,22 +1,22 @@
 <div align="center">
 
-# Hey Claude
+# Effie
 
-**Talk to Claude hands-free on Mac and Windows. Say what you want done, and it gets done.**
+**Hands-free voice for Claude Code, on Mac and Windows. Say what you want done, and it gets done.**
 
-[![Build](https://github.com/SSK1709/hey-claude/actions/workflows/build.yml/badge.svg)](https://github.com/SSK1709/hey-claude/actions/workflows/build.yml)
-[![Download](https://img.shields.io/github/v/release/SSK1709/hey-claude?label=download)](https://github.com/SSK1709/hey-claude/releases/latest)
+[![Build](https://github.com/SSK1709/effie/actions/workflows/build.yml/badge.svg)](https://github.com/SSK1709/effie/actions/workflows/build.yml)
+[![Download](https://img.shields.io/github/v/release/SSK1709/effie?label=download)](https://github.com/SSK1709/effie/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 <img src="docs/demo.gif" width="560" alt="A small orange character drops from the top of the screen above a glass bubble of flowing color. It listens to a request, works on it, reads out the answer, lists projects, and asks for approval.">
 
-**[Download for Mac](https://github.com/SSK1709/hey-claude/releases/latest/download/HeyClaude-Mac.zip)** · **[Download for Windows](https://github.com/SSK1709/hey-claude/releases/latest/download/HeyClaude-Windows-Setup.exe)**
+**[Download for Mac](https://github.com/SSK1709/effie/releases/latest/download/Effie-Mac.zip)** · **[Download for Windows](https://github.com/SSK1709/effie/releases/latest/download/Effie-Windows-Setup.exe)**
 
 </div>
 
-Hey Claude sits quietly in your menu bar or system tray. Say "Hey Claude, find the biggest files in my Downloads folder" and a small bubble appears, does the work on your computer, and tells you the result. You never open a chat window.
+Effie sits quietly in your menu bar or system tray. Say "Hey Claude, find the biggest files in my Downloads folder" and a small bubble appears, does the work on your computer, and tells you the result. You never open a chat window.
 
-It runs on [Claude Code](https://code.claude.com/docs), using the login you already have. There is no extra account and no API key.
+Effie is the app's name; the words that wake it are "Hey Claude", "Claude" and "Yo". It runs on [Claude Code](https://code.claude.com/docs), using the login you already have. There is no extra account and no API key.
 
 ## What it does
 
@@ -35,7 +35,7 @@ First, install [Claude Code](https://code.claude.com/docs) and sign in once. The
 ### Mac
 Needs Apple silicon and macOS 26 or later.
 
-1. Download [HeyClaude-Mac.zip](https://github.com/SSK1709/hey-claude/releases/latest/download/HeyClaude-Mac.zip), unzip it, and move **Hey Claude** to Applications.
+1. Download [Effie-Mac.zip](https://github.com/SSK1709/effie/releases/latest/download/Effie-Mac.zip), unzip it, and move **Effie** to Applications.
 2. Open it. macOS will block it, because this free build isn't notarized by Apple. Go to **System Settings > Privacy & Security**, scroll down, and choose **Open Anyway**.
 3. Allow the microphone, then say "Hey Claude".
 
@@ -44,13 +44,13 @@ After an update, macOS may ask for permissions again. Building it yourself avoid
 ### Windows
 Needs 64-bit Windows 10 (version 2004 or later) or Windows 11.
 
-1. Download and run [HeyClaude-Windows-Setup.exe](https://github.com/SSK1709/hey-claude/releases/latest/download/HeyClaude-Windows-Setup.exe). If SmartScreen appears, choose **More info**, then **Run anyway**. The installer isn't signed with a paid certificate.
+1. Download and run [Effie-Windows-Setup.exe](https://github.com/SSK1709/effie/releases/latest/download/Effie-Windows-Setup.exe). If SmartScreen appears, choose **More info**, then **Run anyway**. The installer isn't signed with a paid certificate.
 2. The first start downloads the speech recognizer (290 MB, once).
 3. Say "Hey Claude". The icon is in the system tray, perhaps behind the **^** arrow.
 
-<img src="docs/windows.png" width="640" alt="Hey Claude on Windows: reading out an answer, and asking for approval before moving files to the Recycle Bin.">
+<img src="docs/windows.png" width="640" alt="Effie on Windows: reading out an answer, and asking for approval before moving files to the Recycle Bin.">
 
-A [portable zip](https://github.com/SSK1709/hey-claude/releases/latest/download/HeyClaude-Windows-Portable.zip) is available too. The Windows version is new: it is tested automatically on GitHub's Windows machines but has had little use on real PCs, so [reports are very welcome](https://github.com/SSK1709/hey-claude/issues/new/choose).
+A [portable zip](https://github.com/SSK1709/effie/releases/latest/download/Effie-Windows-Portable.zip) is available too. The Windows version is new: it is tested automatically on GitHub's Windows machines but has had little use on real PCs, so [reports are very welcome](https://github.com/SSK1709/effie/issues/new/choose).
 
 ## What to say
 
@@ -100,7 +100,7 @@ Click the menu bar or tray icon to change the wake words, model (Opus, Sonnet or
 | Problem | Try |
 |---|---|
 | It doesn't hear you | Check the microphone permission: **System Settings > Privacy & Security** on a Mac, **Settings > Privacy & security > Microphone** (allow desktop apps) on Windows. |
-| "I can't find Claude Code" | Run `claude` in a terminal and sign in, then reopen Hey Claude. |
+| "I can't find Claude Code" | Run `claude` in a terminal and sign in, then reopen Effie. |
 | It wakes up by accident | Turn off "Claude" or "Yo" on its own under **Wake Words**. |
 | It misses "Yo" | Follow it straight away with your request, or use "Hey Claude". |
 | It cuts you off | Finish the sentence without a long pause. A sentence ending in "and" or "to" gets extra time. |

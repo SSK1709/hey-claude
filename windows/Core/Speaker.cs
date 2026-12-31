@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 
-namespace HeyClaude
+namespace Effie
 {
     /// Reads sentences aloud, one after another.
     public interface IVoice

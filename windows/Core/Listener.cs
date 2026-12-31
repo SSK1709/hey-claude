@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace HeyClaude
+namespace Effie
 {
     /// Holds the current utterance as 16 kHz mono and has it transcribed again several times a second while someone talks.
     /// Costs nothing in a quiet room. Sound stays in memory and never leaves the computer.
