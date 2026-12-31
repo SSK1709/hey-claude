@@ -27,6 +27,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             MainActor.assumeIsolated { self?.a.listener.restartMic() }
         }
         Task { await a.start(mic: true) }
+        tidyChats()
+        let t = Timer(timeInterval: 6 * 3600, repeats: true) { [weak self] _ in MainActor.assumeIsolated { self?.tidyChats() } }
+        RunLoop.main.add(t, forMode: .common)
+    }
+    func tidyChats() {
+        let f = Chat.folder, keep = Set([a.claude.assistantChat].compactMap { $0 })
+        Task.detached { Chat.tidy(f, keep: keep) }
     }
     func applicationWillTerminate(_ n: Notification) { a.claude.shutdown() }
 
@@ -72,6 +79,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         if a.phase != .paused { add("Mute Mode", #selector(hush), on: a.hushed) }
         add("New Conversation", #selector(fresh))
+        add("Past Conversations…", #selector(chats))
         m.addItem(.separator())
         let code = sub(a.project.map { "Claude Code Mode: \($0.name)" } ?? "Claude Code Mode")
         add("Off (Assistant)", #selector(setProject), on: a.project == nil, value: "", to: code)
@@ -112,6 +120,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc func pause() { a.setPaused(a.phase != .paused) }
     @objc func hush() { if a.hushed { a.unmute() } else { a.hush() } }
     @objc func fresh() { a.newConversation() }
+    @objc func chats() { ChatsWindow.show(folder: Chat.folder, current: a.claude.assistantChat) { [weak self] in self?.a.resume($0) } }
     @objc func setProject(_ i: NSMenuItem) {
         let path = i.representedObject as! String
         a.setProject(path.isEmpty ? nil : Project(url: URL(fileURLWithPath: path)))
@@ -170,6 +179,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 @MainActor
 enum Simulator {
     static func run(_ steps: [String]) {
+        Chat.tidy(Chat.folder, olderThan: 3600)      // earlier tests' conversations; others may be running now
         let a = Assistant()
         a.verbose = true; a.speaker.muted = !CommandLine.arguments.contains("--speak")
         a.speaker.system.silent = CommandLine.arguments.contains("--silent"); a.speaker.system.onLog = { a.log("voice", $0) }
@@ -189,6 +199,10 @@ enum Simulator {
             while true {
                 let n = 1600
                 if a.phase == .idle, clip == nil, let s = left.first, s == "badsession" { left.removeFirst(); a.project?.session = UUID().uuidString.lowercased(); let p = a.project; a.setProject(nil); a.setProject(p) }
+                if a.phase == .idle, clip == nil, let s = left.first, s.hasPrefix("resume=") {       // part of what was first said
+                    left.removeFirst()
+                    if let c = Chat.all(in: Chat.folder).first(where: { $0.title.contains(s.dropFirst(7)) }) { a.resume(c) } else { print("no such chat") }
+                }
                 let b = AVAudioPCMBuffer(pcmFormat: f, frameCapacity: 1600)!; b.frameLength = 1600
                 for i in 0..<n { b.floatChannelData![0][i] = Float.random(in: -noise...noise) }
                 if clip == nil, let s = left.first {
@@ -220,6 +234,19 @@ enum Simulator {
         try? file.read(into: b)
         precondition(file.processingFormat.sampleRate == f.sampleRate, "clips must be 16 kHz mono")
         return b
+    }
+}
+
+/// Held by the one real Effie for as long as it runs; tests don't take it.
+enum OnlyCopy {
+    @MainActor static func claim() -> Bool {
+        let f = open(ClaudeSession.workspace.deletingLastPathComponent().appendingPathComponent("running").path, O_CREAT | O_RDWR | O_CLOEXEC, 0o600)
+        guard f >= 0 else { return true }
+        for _ in 0..<120 {      // an Effie that is just closing may need a moment
+            if flock(f, LOCK_EX | LOCK_NB) == 0 { return true }
+            usleep(100_000)
+        }
+        return false
     }
 }
 
@@ -262,6 +289,12 @@ if CommandLine.arguments.contains("--mic-stress") {     // switch and restart th
         ticker.cancel(); fflush(stdout); exit(0)
     }
     app.run()
+}
+if let i = CommandLine.arguments.firstIndex(of: "--chats"), i + 1 < CommandLine.arguments.count {     // <folder> [chat to keep]: tidy it, then list it
+    let dir = URL(fileURLWithPath: CommandLine.arguments[i + 1])
+    print("deleted", Chat.tidy(dir, keep: Set(CommandLine.arguments.dropFirst(i + 2))))
+    for c in Chat.all(in: dir) { print(c.id.prefix(8), c.title); for l in c.read() { print("  ", l.mine ? "you:" : "effie:", l.text.replacingOccurrences(of: "\n", with: "/")) } }
+    exit(0)
 }
 if CommandLine.arguments.contains("--goodbyes") {   // "wanted|what Claude last said|remark"
     var bad = 0
@@ -360,6 +393,7 @@ enum Gallery {
             case "click-code": o.press(x: 339, fromTop: 24)
             case "click-assistant": o.press(x: 294, fromTop: 24)
             case "muted": a.preview(.hushed)
+            case "chats": ChatsWindow.show(folder: CommandLine.arguments.first { $0.hasPrefix("--chats-in=") }.map { URL(fileURLWithPath: String($0.dropFirst(11))) } ?? Chat.folder, current: nil) { print("resume", $0.id); fflush(stdout) }
             case "fail": a.preview(.failed, problem: "Microphone access is off. Turn it on in System Settings, Privacy & Security, Microphone, then reopen Effie.")
             default: a.preview(.idle)
             }
@@ -426,6 +460,9 @@ MainActor.assumeIsolated {
         Gallery.run(CommandLine.arguments[i + 1].split(separator: ",").map(String.init))
         app.run()
     } else {
+        // Two copies would both listen and both answer.
+        if let odd = CommandLine.arguments.dropFirst().first(where: { $0.hasPrefix("--") }) { print("Unknown option \(odd)"); exit(2) }
+        guard OnlyCopy.claim() else { print("Effie is already running."); exit(0) }
         let d = AppDelegate(); app.delegate = d
         withExtendedLifetime(d) { app.run() }
     }

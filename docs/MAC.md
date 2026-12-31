@@ -29,6 +29,12 @@ A request goes to Claude at the first short pause (`sendEarly`). The answer is h
 ## Talking over a reply
 During a conversation the microphone uses macOS echo cancelling (`Listener.setEcho`), so Claude's own voice is removed from what it hears. `Phrases.interrupts` decides whether words spoken over a reply stop it. `./test-talk.sh` checks this silently; `--live "question"` checks it with the real microphone and speakers.
 
+## Past conversations
+`Sources/Chats.swift` lists the chats Claude Code saved for the assistant's own folder, shows them, and deletes those unused for `Chat.days`, except the one in use. Projects' chats are never touched. Tests use a separate folder (`test-workspace`), so they don't show up in the list. `./test-chats.sh` checks this.
+
+## One copy at a time
+The real app holds a lock (`OnlyCopy` in `main.swift`), so a second copy quits. So does a copy started with an option it doesn't know. Test modes don't take the lock.
+
 ## Mute mode
 "Mute mode" or "Claude, mute" silences the app until "Claude, unmute" (`Phrases.mutes` / `unmutes`); the shortcut and menu work too. Work already under way continues and is reported on unmuting. `./test-mute.sh` checks it.
 

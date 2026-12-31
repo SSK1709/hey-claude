@@ -596,7 +596,7 @@ final class Assistant: ObservableObject {
         claude.interrupt()
         turnDone = true; activity = ""; woken = false
         listener.reset()
-        phase = resting
+        if phase != .paused { phase = resting }
     }
 
     /// Say nothing and react to nothing until "Claude, unmute". Work that has already started carries on quietly.
@@ -640,6 +640,14 @@ final class Assistant: ObservableObject {
         else { do { try listener.startMic(); listener.reset(); phase = resting } catch { fail(error.localizedDescription) } }
     }
 
+    /// Go back to an earlier conversation and listen.
+    func resume(_ c: Chat) {
+        if refuseIfBusy() { return }
+        stopEverything(); reply = ""; heard = ""
+        if project != nil || claude.assistantChat != c.id { project = nil; claude.resume(c.id) }
+        log("resume", c.id)
+        if phase == .idle { toggle() }
+    }
     func newConversation() { stopEverything(); reply = ""; heard = ""; claude.restart(fresh: true) }
     func reconfigure() { stopEverything(); claude.restart(fresh: false) }
 }

@@ -64,7 +64,7 @@ final class ClaudeSession {
 
     static let workspace: URL = {
         let u = FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent("Library/Application Support/HeyClaude/workspace")
+            .appendingPathComponent("Library/Application Support/HeyClaude/" + (testing ? "test-workspace" : "workspace"))
         try? FileManager.default.createDirectory(at: u, withIntermediateDirectories: true)
         return u
     }()
@@ -143,6 +143,14 @@ final class ClaudeSession {
         sessionID = p == nil ? assistantSession : p!.session
         restart(fresh: false)
     }
+
+    /// Pick up one of the assistant's earlier conversations.
+    func resume(_ id: String) {
+        project = nil; assistantSession = id; sessionID = id
+        restart(fresh: false)
+    }
+    /// The assistant's conversation, also while a project is open.
+    var assistantChat: String? { project == nil ? sessionID : assistantSession }
 
     func shutdown() { generation += 1; try? input?.close(); process?.terminate(); process = nil }
 

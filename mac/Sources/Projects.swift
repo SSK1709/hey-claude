@@ -1,7 +1,8 @@
 import Foundation
 
-/// Tests use their own settings so they never touch the real ones.
-let prefs: UserDefaults = CommandLine.arguments.contains("--sim") || CommandLine.arguments.contains("--ui") || CommandLine.arguments.contains("--live") ? UserDefaults(suiteName: "local.heyclaude.test\(getpid())")! : .standard
+/// Tests use their own settings, folder and conversations so they never touch the real ones.
+let testing = ["--sim", "--ui", "--live"].contains { CommandLine.arguments.contains($0) }
+let prefs: UserDefaults = testing ? UserDefaults(suiteName: "local.heyclaude.test\(getpid())")! : .standard
 
 struct Project: Equatable {
     let url: URL

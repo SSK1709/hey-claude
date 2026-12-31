@@ -5,7 +5,8 @@ cd "$(dirname "$0")"
 [ "$(uname -m)" = arm64 ] || { echo "Effie needs a Mac with Apple silicon."; exit 1; }
 [ "$(sw_vers -productVersion | cut -d. -f1)" -ge 26 ] || { echo "Effie needs macOS 26 or later."; exit 1; }
 xcrun --find swiftc >/dev/null 2>&1 || { echo "Install Apple's command line tools first: xcode-select --install"; exit 1; }
-APP="build/Effie.app"
+# Put together outside this folder: iCloud (which may sync the Desktop) adds marks to files that make signing fail.
+OUT="build/Effie.app"; TMP=$(mktemp -d); trap 'rm -rf "${TMP:?}"' EXIT; APP="$TMP/Effie.app"
 mkdir -p "$APP/Contents/MacOS"
 swiftc -O -swift-version 5 -target arm64-apple-macosx26.0 Sources/*.swift -o "$APP/Contents/MacOS/Effie"
 # The identifier keeps the app's first name, so existing permissions and settings carry over.
@@ -31,6 +32,7 @@ P
 # SIGN=- leaves out your own identity, for a copy you give to others.
 ID=${SIGN:-$(security find-identity -v -p codesigning | awk '/[0-9A-F]{40}/{print $2; exit}')}
 codesign --force --sign "${ID:--}" "$APP"
+mkdir -p build && ditto "$APP" "$OUT"
 if [ "${1:-}" = install ]; then
   mkdir -p ~/Applications && ditto "$APP" ~/Applications/"Effie.app" && echo "Installed in ~/Applications"
   zsh -ilc 'command -v claude' >/dev/null 2>&1 || echo "Note: Claude Code wasn't found. Install it and sign in: https://code.claude.com/docs"

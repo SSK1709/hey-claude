@@ -25,6 +25,6 @@ mk more Samantha "Hey Claude, create a text file called voice more. [[slnc 480]]
 "$B" --sim idle:cap.wav --noise >7.log 2>&1 &
 "$B" --sim idle:long.wav working:stop.wav idle:two.wav >5.log 2>&1 &
 wait
-rm -f ~/Library/Application\ Support/HeyClaude/workspace/{voice,denied}\ test.txt
+rm -f ~/Library/Application\ Support/HeyClaude/test-workspace/{voice,denied}\ test.txt
 for i in 1 2 3 4 5 6 7 8 9; do echo "=== $i"; grep -E "^[0-9.]+ (phase|play|clip-end|early|early-drop|send|tool|approval|answer|first|done)|SIM" $i.log | cut -c1-600; done
 echo "slowest pass during long dictation:"; grep pass 6.log | sort -t" " -k7 | awk '{v=$6; sub("ms","",v); if(v+0>m){m=v+0;l=$0}} END{print l}'

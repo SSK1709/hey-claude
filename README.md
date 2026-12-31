@@ -93,6 +93,7 @@ This is off until you choose **Use the Screen When Needed** in the menu and allo
 | Voice | Siri and other system voices | Windows voices |
 | Interrupt a reply by just talking | Yes | With headphones, as an option |
 | Code mode, approvals, mute, projects | Yes | Yes |
+| Past conversations: read, continue, delete after 7 days | Yes | Not yet |
 | Take a photo when asked | Yes | Not yet |
 | See the screen, click and type | Yes, optional | Not yet |
 
@@ -100,6 +101,7 @@ This is off until you choose **Use the Screen When Needed** in the menu and allo
 
 - **Sound stays on your computer.** It is transcribed there and never saved. While idle, only the last few seconds are kept in memory. **Pause Listening** turns the microphone off completely.
 - **The text of your requests goes to Claude** through Claude Code, like anything you type there. Whatever Claude needs to read for a task goes with it.
+- **Conversations are saved as text on your computer**, in Claude Code's own history. On a Mac, **Past Conversations** in the menu lets you read them and pick one back up, and Effie deletes assistant conversations 7 days after you last use them. Conversations in your projects are left to Claude Code.
 - **It can act on your computer.** By default Claude Code's automatic mode decides what is safe and asks about the rest. Choose **Ask before every change** in the menu to be asked more often.
 - **Anyone within earshot can talk to it**, including a video that says "Hey Claude". Mute or pause it when that matters.
 - It collects no statistics and has no server.
