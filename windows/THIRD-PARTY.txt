@@ -1,0 +1,7 @@
+Hey Claude for Windows includes or downloads:
+
+sherpa-onnx (Apache License 2.0)      https://github.com/k2-fsa/sherpa-onnx
+ONNX Runtime (MIT License)            https://github.com/microsoft/onnxruntime
+NAudio (MIT License)                  https://github.com/naudio/NAudio
+.NET (MIT License)                    https://github.com/dotnet/runtime
+Moonshine speech model (MIT License)  https://github.com/moonshine-ai/moonshine
