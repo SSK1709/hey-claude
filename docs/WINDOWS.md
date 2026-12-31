@@ -17,7 +17,7 @@ out/app/HeyClaude.exe
 ## Checks
 ```powershell
 out/app/HeyClaude.exe --check | Out-Host          # phrases
-./check.ps1 -Kind flow                            # ten conversations, no sound needed
+./check.ps1 -Kind flow                            # scripted conversations, no sound needed
 ./check.ps1 -Kind voice-check                     # the same, spoken by Windows voices and heard by the real recognizer
 out/app/HeyClaude.exe --shoot out/pictures | Out-Host   # a picture of every state
 ```

@@ -99,6 +99,7 @@ namespace HeyClaude
             ("deny", new[] { (0.3, "Hey Claude, delete the old files."), (4.5, "No, don't do that.") }, new[] { "answer:deny by voice", "done:Okay, I left them alone" }, null),
             ("stop", new[] { (0.3, "Hey Claude, tell me a long story."), (4.0, "Hey Claude, stop.") }, new[] { "phase:speaking", "send:stop", "phase:idle" }, new[] { "page:5/" }),
             ("mute", new[] { (0.3, "Claude, mute."), (1.6, "Hey Claude, what time is it?"), (2.5, "Claude, unmute."), (3.0, "Hey Claude, what day is it?") }, new[] { "phase:muted", "say:I'm back", "done:You asked for what day is it" }, new[] { "send:what time" }),
+            ("muteask", new[] { (0.3, "Hey Claude, delete the old files."), (4.5, "Claude, mute."), (1.5, "Claude, unmute."), (4.5, "Yes.") }, new[] { "approval:", "phase:muted", "phase:approval", "answer:allow by voice" }, null),
             ("code", new[] { (0.3, "Hey Claude, start a new project called sunflower."), (5.0, "Add a title page.") }, new[] { "created:", "mode:sunflower", "done:You asked for add a title page" }, null),
         };
         public static IEnumerable<string> Names => flows.Select(f => f.name);

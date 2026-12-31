@@ -284,7 +284,8 @@ namespace HeyClaude
             Listener.Poll();
             if (phase == Phase.Speaking) Follow();
             double silence = Listener.Silence, quiet = Ago(Listener.LastChange), since = Ago(Since);
-            if (silence > 0.45 && Listener.Settled && Listener.Text != "")
+            // No later than the approval check below, which throws away anything that isn't a yes or no.
+            if (silence > 0.4 && Listener.Settled && Listener.Text != "")
             {
                 if (phase == Phase.Muted) { if (Phrases.Unmutes(Listener.Text, true)) Unmute(); return; }
                 if (phase != Phase.Starting && phase != Phase.Paused && phase != Phase.Failed && !(Speaker.Speaking && Phrases.Words(Speaker.Recent).Contains("mute")))

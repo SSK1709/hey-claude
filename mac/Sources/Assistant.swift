@@ -342,7 +342,8 @@ final class Assistant: ObservableObject {
             speaker.ducked = loudSince.map { now.timeIntervalSince($0) > 0.15 } ?? false
         }
         if let p = plainAt, now > p, silence > 1 { plainAt = nil; listener.setEcho(false) }
-        if silence > 0.45, listener.settled, !listener.text.isEmpty {
+        // No later than the approval check below, which throws away anything that isn't a yes or no.
+        if silence > 0.4, listener.settled, !listener.text.isEmpty {
             if phase == .hushed { if Phrases.unmutes(listener.text, settled: true) { unmute() }; return }
             if [.idle, .capturing, .followup, .working, .speaking, .approval].contains(phase), !Phrases.words(speaker.speaking ? speaker.recent : "").contains("mute") {
                 let own = phase == .speaking ? Phrases.overTalk(listener.text, saying: speaker.recent).own : ownWords
