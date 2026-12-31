@@ -77,7 +77,7 @@ namespace HeyClaude
             new[] { new[] { 0.12, 1.08 }, new[] { 0.10, 0.84 }, new[] { 0.34, 0.80 }, new[] { 0.40, 1.08 } } };
         static readonly byte[] gamma = Enumerable.Range(0, 1024).Select(i => { double c = i / 1023.0; return (byte)Math.Round(255 * (c <= 0.0031308 ? c * 12.92 : 1.055 * Math.Pow(c, 1 / 2.4) - 0.055)); }).ToArray();
         BitmapSource image;
-        public LavaView() { RenderOptions.SetBitmapScalingMode(this, BitmapScalingMode.HighQuality); }
+        public LavaView() { RenderOptions.SetBitmapScalingMode(this, BitmapScalingMode.Linear); }
         public void Update(double now, double voice, Size size) { image = Paint(size, now, voice); InvalidateVisual(); }
         protected override void OnRender(DrawingContext d) { if (image != null) d.DrawImage(image, new Rect(RenderSize)); }
 

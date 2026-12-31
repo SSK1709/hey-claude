@@ -64,15 +64,13 @@ namespace HeyClaude
             approval.Children.Add(new Border { Background = Ink.Solid(Ink.Night, 0.5), CornerRadius = new CornerRadius(14), Margin = new Thickness(0, 8, 0, 0), Child = new ScrollViewer { Content = detail, MaxHeight = 120, VerticalScrollBarVisibility = ScrollBarVisibility.Auto } }); approval.Children.Add(row);
             content.Margin = new Thickness(16, 9, 9, 9); content.Width = Inner - 25; content.Children.Add(head);
             foreach (var e in new FrameworkElement[] { note, heard, approval, reply, choices }) { e.Margin = new Thickness(0, 7, 7, 3); content.Children.Add(e); }
-            content.Effect = new DropShadowEffect { Color = Colors.Black, Opacity = 0.4, BlurRadius = 3, ShadowDepth = 0.5 };
 
             // The shadow sits on a plain shape behind the glass, so moving colors don't redraw it.
-            shade.Background = Ink.Solid(Ink.Night); shade.Effect = new DropShadowEffect { Color = Ink.Night, Opacity = 0.55, BlurRadius = 26, ShadowDepth = 7, Direction = 270 };
+            shade.Background = Ink.Solid(Ink.Night); shade.Effect = new DropShadowEffect { Color = Ink.Night, Opacity = 0.55, BlurRadius = 26, ShadowDepth = 7, Direction = 270 }; shade.CacheMode = new BitmapCache();
             bubble.Children.Add(lava); bubble.Children.Add(content); bubble.Background = Ink.Solid(Ink.Night, 0.01);
             bubble.MouseLeftButtonUp += (_, __) => { if (mini) { mini = false; miniAt = double.MaxValue; } };
             stage.Children.Add(shade); stage.Children.Add(bubble); stage.Children.Add(rim); stage.Children.Add(character); Content = stage;
-            lava.Opacity = 0.96;
-            frames = new DispatcherTimer(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(33) }; frames.Tick += (_, __) => Frame();
+            frames = new DispatcherTimer(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(40) }; frames.Tick += (_, __) => Frame();
         }
         static void Name(DependencyObject b, string s) => System.Windows.Automation.AutomationProperties.SetName(b, s);
 
@@ -133,7 +131,10 @@ namespace HeyClaude
         [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")] static extern IntPtr GetWindowLongPtr(IntPtr h, int i);
         [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")] static extern IntPtr SetWindowLongPtr(IntPtr h, int i, IntPtr v);
 
-        void Frame()
+        /// Seconds this app itself has spent on drawing.
+        public double Spent { get; private set; }
+        void Frame() { double from = clock.Elapsed.TotalSeconds; Step(); Spent += clock.Elapsed.TotalSeconds - from; }
+        void Step()
         {
             double now = Now, dt = Math.Min(now - last, 0.05); last = now;
             if (now >= openAt) { open.To = 1; openAt = double.MaxValue; }

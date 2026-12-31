@@ -16,6 +16,8 @@ namespace HeyClaude
         [STAThread]
         public static int Main(string[] args)
         {
+            // For a small see-through window this takes less than half the work of going through the graphics card's path.
+            System.Windows.Media.RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly;
             if (args.Contains("--fake-claude")) return FakeClaude.Run();
             if (args.Contains("--check")) return Checks.Words();
             int flow = Array.IndexOf(args, "--flow"); if (flow >= 0) return Checks.Flow(args[flow + 1], Checks.Coded(), new SilentVoice());
@@ -152,7 +154,7 @@ namespace HeyClaude
             Settings.InMemory = true; Captions.Fits = Overlay.Fits; var app = new System.Windows.Application(); SilentVoice.Post = f => app.Dispatcher.BeginInvoke(f);
             var a = new Assistant(SilentVoice.Post, new SilentVoice()); var o = new Overlay(a); a.OnPhase = o.Update;
             a.Preview(Phase.Capturing, "What's on my calendar tomorrow, and do I need an umbrella?"); var me = Process.GetCurrentProcess(); TimeSpan from = default; var w = new Stopwatch();
-            async void Go() { await Task.Delay(2000); me.Refresh(); from = me.TotalProcessorTime; w.Start(); await Task.Delay(8000); me.Refresh(); Console.WriteLine($"window up: {(me.TotalProcessorTime - from).TotalSeconds / w.Elapsed.TotalSeconds:P0} of a core, drawn by {(System.Windows.Media.RenderCapability.Tier >> 16 > 0 ? "graphics card" : "processor")}, visible {o.IsVisible}"); app.Shutdown(); }
+            async void Go() { await Task.Delay(2000); me.Refresh(); from = me.TotalProcessorTime; double own = o.Spent; w.Start(); await Task.Delay(8000); me.Refresh(); Console.WriteLine($"window up: {(me.TotalProcessorTime - from).TotalSeconds / w.Elapsed.TotalSeconds:P0} of a core, {(o.Spent - own) / w.Elapsed.TotalSeconds:P0} of it our own drawing, the rest shown by {(System.Windows.Media.RenderCapability.Tier >> 16 > 0 ? "graphics card" : "processor")}, visible {o.IsVisible}"); app.Shutdown(); }
             app.Startup += (_, __) => Go(); return app.Run();
         }
     }
