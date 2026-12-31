@@ -15,6 +15,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let d = prefs
         a.claude.model = d.string(forKey: "model") ?? "opus"
         a.claude.mode = d.string(forKey: "mode") ?? "auto"
+        a.claude.screen = d.bool(forKey: "screen")
         a.speaker.muted = d.bool(forKey: "muted")
         overlay = Overlay(a)
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
@@ -87,6 +88,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         for (t, v) in [("Opus (best)", "opus"), ("Sonnet", "sonnet"), ("Haiku (lightest)", "haiku")] { add(t, #selector(setModel), on: a.claude.model == v, value: v, to: model) }
         let mode = sub("Permissions")
         for (t, v) in [("Auto: ask about risky actions", "auto"), ("Ask before every change", "manual")] { add(t, #selector(setMode), on: a.claude.mode == v, value: v, to: mode) }
+        add("Use the Screen When Needed", #selector(useScreen), on: a.claude.screen)
+        if a.claude.screen, !Screen.permitted { add("Allow Screen Access…", #selector(allowScreen)) }
         let voice = sub("Voice")
         add("System Voice (Siri, if selected)", #selector(setVoice), on: Speaker.usesSystem, value: "system", to: voice)
         voice.addItem(.separator())
@@ -136,6 +139,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc func toggleWake(_ i: NSMenuItem) { let w = i.representedObject as! String; prefs.set(!Phrases.allows(w), forKey: "wake-" + w) }
     @objc func setModel(_ i: NSMenuItem) { a.claude.model = i.representedObject as! String; prefs.set(a.claude.model, forKey: "model"); a.reconfigure() }
     @objc func setMode(_ i: NSMenuItem) { a.claude.mode = i.representedObject as! String; prefs.set(a.claude.mode, forKey: "mode"); a.reconfigure() }
+    @objc func useScreen() {
+        if !a.claude.screen {
+            let q = NSAlert()
+            q.messageText = "Let Effie see and use your screen?"
+            q.informativeText = "When a task can't be done another way, Claude can look at your screen, click and type. Pictures of the whole display go to Claude, including anything private that is visible. Effie leaves out password managers, asks before sending, buying or deleting, and waits while you use the mouse.\n\nmacOS will ask you to allow Screen Recording and Accessibility."
+            q.addButton(withTitle: "Turn On"); q.addButton(withTitle: "Cancel")
+            NSApp.activate()
+            guard q.runModal() == .alertFirstButtonReturn else { return }
+        }
+        a.claude.screen.toggle(); prefs.set(a.claude.screen, forKey: "screen"); a.reconfigure()
+        if a.claude.screen { allowScreen() }
+    }
+    @objc func allowScreen() { Screen.requestPermissions() }
     @objc func setVoice(_ i: NSMenuItem) { prefs.set(i.representedObject as! String, forKey: "voice"); if a.phase == .idle { a.speaker.say("Hi, this is how I sound.") } }
     @objc func setLook(_ i: NSMenuItem) { Fluid.swirls = i.representedObject as! String == "swirls" }
     @objc func voices() { NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?SpokenContent")!) }
@@ -161,6 +177,7 @@ enum Simulator {
         let args = CommandLine.arguments
         a.claude.model = args.contains("--haiku") ? "haiku" : "opus"
         a.claude.mode = args.contains("--manual") ? "manual" : "auto"
+        a.claude.screen = args.contains("--screen")
         let overlay = CommandLine.arguments.contains("--overlay") ? Overlay(a) : nil
         a.onPhase = { overlay?.update($0) }
         let noise: Float = CommandLine.arguments.contains("--noise") ? 0.02 : 0.0005
@@ -207,6 +224,7 @@ enum Simulator {
 }
 
 signal(SIGPIPE, SIG_IGN)
+if CommandLine.arguments.contains("--screen-server") { MainActor.assumeIsolated { Screen.serve() } }
 if let i = CommandLine.arguments.firstIndex(of: "--photo") {
     guard i + 1 < CommandLine.arguments.count else { print("Usage: --photo <new file>.jpg"); exit(2) }
     let file = URL(fileURLWithPath: (CommandLine.arguments[i + 1] as NSString).expandingTildeInPath)

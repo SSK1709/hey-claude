@@ -21,6 +21,8 @@ final class ClaudeSession {
 
     var model = "opus"
     var mode = "auto"
+    var screen = false                   // may see the screen, click and type
+    var onScreen: (() -> Void)?          // is about to use the screen
     private(set) var project: Project?   // set in Claude Code mode
     private var assistantSession: String?
     private var confirmed = false        // this process has really started a conversation
@@ -91,9 +93,10 @@ final class ClaudeSession {
         p.arguments = ["-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
                        "--include-partial-messages", "--permission-prompt-tool", "stdio",
                        "--permission-mode", mode, "--model", model,
-                       "--disallowedTools", "AskUserQuestion", "--append-system-prompt", (project.map(Self.codePrompt) ?? Self.prompt) + "\n" + Photo.instructions
+                       "--disallowedTools", "AskUserQuestion", "--append-system-prompt", (project.map(Self.codePrompt) ?? Self.prompt) + "\n" + Photo.instructions + Screen.instructions(screen)
                         + "\n- \"Claude Code\" (also misheard as clock code, cloud code) means the Claude desktop app: open it with `open \"claude://code/new\"`, and Claude itself with `open -a Claude`. Use Terminal only if the user says terminal.\n- Your words appear on screen as they are read. The app itself shows the full text when the user says \"show all\" or clicks the small arrow; if they ask how, tell them."]
             + (project == nil ? ["--effort", "low"] : [])      // coding uses your normal Claude Code effort
+            + (screen ? Screen.arguments(mode: mode) : [])
             + (sessionID.map { ["--resume", $0] } ?? [])
         p.currentDirectoryURL = project?.url ?? Self.workspace
         confirmed = false
@@ -208,7 +211,8 @@ final class ClaudeSession {
             for b in c where b["type"] as? String == "tool_use" {
                 let i = b["input"] as? [String: Any] ?? [:]
                 let what = Self.describe(b["name"] as? String ?? "tool", i)
-                if !interrupted { gate { self.onActivity?(what) } }
+                let screen = (b["name"] as? String)?.hasPrefix("mcp__\(Screen.server)__") == true
+                if !interrupted { gate { self.onActivity?(what); if screen { self.onScreen?() } } }
             }
         case "control_request":
             guard let r = o["request"] as? [String: Any], let id = o["request_id"] as? String else { return }
@@ -250,6 +254,9 @@ final class ClaudeSession {
         case "WebFetch": return "Open a page on \(URL(string: i["url"] as? String ?? "")?.host ?? "the web")"
         default:
             let parts = tool.components(separatedBy: "__")
+            if parts.count >= 3, parts[1] == Screen.server {
+                return parts[2] == "look" ? "Look at the screen" : parts[2] == "scroll" ? "Scroll" : i["purpose"] as? String ?? "Use the screen"
+            }
             if parts.count >= 3 {
                 let server = parts[1].replacingOccurrences(of: "claude_ai_", with: "").replacingOccurrences(of: "_", with: " ")
                 return "Use \(server): \(parts[2...].joined(separator: " ").replacingOccurrences(of: "_", with: " "))"

@@ -26,6 +26,7 @@ final class Assistant: ObservableObject {
     private var askedAgain = false
     private var awake: NSObjectProtocol?
 
+    var onScreen: (() -> Void)?
     let listener = Listener(), claude = ClaudeSession(), speaker = Speaker()
     var onPhase: ((Phase) -> Void)?
     var verbose = false
@@ -127,6 +128,7 @@ final class Assistant: ObservableObject {
             if !reply.isEmpty, !reply.hasSuffix("\n") { reply += "\n" }
         }
         claude.onActivity = { [weak self] in self?.activity = $0; self?.acted = true; self?.log("tool", $0) }
+        claude.onScreen = { [weak self] in self?.onScreen?() }
         claude.onApproval = { [weak self] a in
             guard let self else { return }
             log("approval", a.summary)

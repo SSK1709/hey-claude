@@ -24,6 +24,7 @@ Effie is the app's name; the words that wake it are "Hey Claude", "Claude" and "
 - **Starts fast.** Your request goes to Claude at the first short pause, and the reply is read aloud while it is still being written.
 - **Keeps the conversation going.** After a reply, just keep talking. Say "that's it, thanks" to finish.
 - **Asks before risky actions.** You see exactly what would run and answer yes or no, by voice or click.
+- **Can use your screen (Mac, optional).** When a task can't be scripted, Claude can look at the screen, click and type for you.
 - **Codes by voice.** Say "Claude Code mode", pick a project, and describe the change.
 - **Listens privately.** Your speech is turned into text on your own computer.
 - **Goes quiet on request.** "Claude, mute" silences it until "Claude, unmute".
@@ -76,6 +77,14 @@ Some things to try:
 
 Click the menu bar or tray icon to change the wake words, model (Opus, Sonnet or Haiku), voice, permissions, whether it keeps listening after a reply, and whether it opens at login. On a Mac you can also choose between two looks, Lava Rivers and Swirls. To use a Siri voice there, select it in System Settings as the system voice.
 
+### Letting it use your screen (Mac)
+This is off until you choose **Use the Screen When Needed** in the menu and allow **Screen Recording** and **Accessibility** when macOS asks. Reopen Effie afterwards. Claude still prefers files, commands and scripts, and turns to the screen only when those can't do the job.
+
+- While it works, pictures of the whole display go to Claude, including anything private that is visible. Effie doesn't save them. Known password managers and Effie's own bubble are left out.
+- It asks before a click or key press that appears to send, publish, buy, delete, install or agree to something, and before anything in System Settings or a terminal. It recognizes these by the words on the button, so keep an eye on it in apps with unlabeled buttons.
+- It doesn't type into password fields it can recognize, or touch macOS permission windows or known password managers.
+- It waits while you use the mouse or keyboard. Say "stop" to end it.
+
 ## Mac and Windows compared
 
 | | Mac | Windows |
@@ -85,6 +94,7 @@ Click the menu bar or tray icon to change the wake words, model (Opus, Sonnet or
 | Interrupt a reply by just talking | Yes | With headphones, as an option |
 | Code mode, approvals, mute, projects | Yes | Yes |
 | Take a photo when asked | Yes | Not yet |
+| See the screen, click and type | Yes, optional | Not yet |
 
 ## Privacy and safety
 

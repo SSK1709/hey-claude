@@ -41,6 +41,13 @@ The audio engine must never wait for the main thread or the other way round (see
 ## Camera
 "Take a photo" makes Claude run the app's own `--photo` command (`Sources/Photo.swift`), which turns the camera on for about two seconds. Set `EFFIE_FAKE_PHOTO=/some/picture.jpg` to test without the camera.
 
+## Using the screen
+`Sources/Screen.swift` is a small MCP server inside the app (`--screen-server`), started by Claude Code when "Use the Screen When Needed" is on. Its tools are look, click, type, press, scroll, drag and confirm; each returns a new picture and the positions of the front window's controls.
+
+- `allow` decides what may go ahead. Risky actions are refused until Claude repeats them through `confirm`, which a permission rule always sends to the user. `risky`, `guarded` and `forbidden` hold the words and apps.
+- Clicks made by the tools carry a mark (`Screen.mark`) that Effie's own window ignores, so Claude can't press Allow for itself.
+- `./test-screen.sh` checks all this on a small practice window, and `./test-screen.sh claude` does it by voice through Claude. Both move the mouse; `EFFIE_SCREEN_ONLY` keeps them to that window.
+
 ## Text on screen
 A reply is split into three-line passages (`Sources/Captions.swift`) that change as the voice reaches them. The arrow, or "show me the whole thing", shows all of it (`Phrases.look`). `./test-text.sh` checks this.
 

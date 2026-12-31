@@ -324,6 +324,14 @@ private final class ClickHost<V: View>: NSHostingView<V> {
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 }
 
+/// Ignores clicks made by the screen tools, so only the user can press Allow.
+final class Panel: NSPanel {
+    override func sendEvent(_ e: NSEvent) {
+        if e.cgEvent?.getIntegerValueField(.eventSourceUserData) == Screen.mark { return }
+        super.sendEvent(e)
+    }
+}
+
 /// Floats above other apps without taking keyboard focus from them.
 /// The window is larger than the bubble so bounces have room; clicks outside the bubble pass straight through.
 @MainActor
@@ -334,16 +342,23 @@ final class Overlay {
     private var pending: [DispatchWorkItem] = []
     private var mouse: Timer?
     private let assistant: Assistant
+    private var onScreen = false         // Claude is using the screen in this request
+    private var aside = false            // so its clicks must reach what is underneath, except while asking for a yes
 
     init(_ a: Assistant) {
         assistant = a
-        panel = NSPanel(contentRect: CGRect(origin: .zero, size: Self.size),
+        panel = Panel(contentRect: CGRect(origin: .zero, size: Self.size),
                         styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         panel.level = .statusBar
         panel.isOpaque = false; panel.backgroundColor = .clear; panel.hasShadow = false
         panel.hidesOnDeactivate = false; panel.ignoresMouseEvents = true
         panel.appearance = NSAppearance(named: .darkAqua)
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary]
+        a.onScreen = { [weak self] in
+            guard let self, assistant.phase == .working || assistant.phase == .speaking else { return }
+            onScreen = true; aside = true; panel.ignoresMouseEvents = true
+            if assistant.phase == .working, !assistant.expanded { stage.mini = true }
+        }
     }
 
     private func after(_ s: Double, _ f: @escaping @MainActor () -> Void) {
@@ -374,7 +389,7 @@ final class Overlay {
 
     private func track() {
         let m = NSEvent.mouseLocation, f = panel.frame
-        let inside = stage.open && stage.hit.contains(CGPoint(x: m.x - f.minX, y: f.maxY - m.y))
+        let inside = !aside && stage.open && stage.hit.contains(CGPoint(x: m.x - f.minX, y: f.maxY - m.y))
         if panel.ignoresMouseEvents == inside, NSEvent.pressedMouseButtons == 0 { panel.ignoresMouseEvents = !inside }
     }
 
@@ -399,12 +414,15 @@ final class Overlay {
 
     func update(_ p: Phase) {
         pending.forEach { $0.cancel() }; pending = []
+        if ![.working, .speaking, .approval].contains(p) { onScreen = false }
+        aside = onScreen && p != .approval
+        if aside { panel.ignoresMouseEvents = true }
         switch p {
         case .idle, .paused: if panel.isVisible { if p == .idle, assistant.expanded { break }; dismiss(after: p == .paused ? 0 : 1.5) }
         case .starting: break
         case .hushed: stage.mini = false; show(); dismiss(after: 2.4)      // a glimpse, to confirm it
         default:
-            stage.mini = false
+            stage.mini = aside && p == .working && !assistant.expanded
             show()
             if p == .working, assistant.project != nil, !assistant.expanded {     // coding can take minutes: shrink out of the way
                 after(8) { self.stage.mini = true }
