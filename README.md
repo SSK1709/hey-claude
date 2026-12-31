@@ -48,6 +48,8 @@ Needs 64-bit Windows 10 (version 2004 or later) or Windows 11.
 2. The first start downloads the speech recognizer (290 MB, once).
 3. Say "Hey Claude". The icon is in the system tray, perhaps behind the **^** arrow.
 
+<img src="docs/windows.png" width="640" alt="Hey Claude on Windows: reading out an answer, and asking for approval before moving files to the Recycle Bin.">
+
 A [portable zip](https://github.com/SSK1709/hey-claude/releases/latest/download/HeyClaude-Windows-Portable.zip) is available too. The Windows version is new: it is tested automatically on GitHub's Windows machines but has had little use on real PCs, so [reports are very welcome](https://github.com/SSK1709/hey-claude/issues/new/choose).
 
 ## What to say
