@@ -67,6 +67,14 @@ jobs:
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
           & $iscc /Qp "/DVersion=$env:VERSION" installer.iss; if ($LASTEXITCODE) { exit 1 }
+      - name: Install, start and uninstall
+        run: |
+          Start-Process out/HeyClaude-Windows-Setup.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES' -Wait
+          $at = "$env:LOCALAPPDATA\Programs\Hey Claude"
+          $p = Start-Process "$at\HeyClaude.exe" -PassThru; Start-Sleep 10
+          if ($p.HasExited) { "The installed app quit"; exit 1 }
+          Start-Process "$at\unins000.exe" -ArgumentList '/VERYSILENT' -Wait; Start-Sleep 5
+          if (Test-Path "$at\HeyClaude.exe") { "Uninstalling left the app behind"; exit 1 }; "Installer works"
       - uses: actions/upload-artifact@v7
         with: { name: windows, path: "windows/out/HeyClaude-Windows-*", if-no-files-found: error }
   release:
