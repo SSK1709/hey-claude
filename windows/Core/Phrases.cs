@@ -38,6 +38,8 @@ namespace HeyClaude
 
         public static List<string> Words(string s) =>
             Regex.Matches(s.ToLowerInvariant().Replace('’', '\''), @"[\p{L}\p{N}']+").Cast<Match>().Select(m => m.Value).ToList();
+        /// Moonshine sometimes begins with a list number nobody said: "7. Set a timer". A number on its own is a real answer.
+        public static string WithoutListNumber(string s) => Regex.Replace(s, @"^\s*\d{1,2}\.\s+(?=\p{L})", "");
         /// On long requests a recognizer sometimes leaves out the opening words it had heard before. Puts them back.
         public static string Restored(string now, string old)
         {

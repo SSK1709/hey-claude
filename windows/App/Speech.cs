@@ -69,7 +69,7 @@ namespace HeyClaude
             {
                 using var s = r.CreateStream();
                 s.AcceptWaveform(16000, audio); r.Decode(s);
-                return s.Result.Text;
+                return Phrases.WithoutListNumber(s.Result.Text);
             };
         }
     }
